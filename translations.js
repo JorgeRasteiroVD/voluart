@@ -106,6 +106,8 @@ const COPY = {
 };
 
 const PHOTO_TEXT = {
+  "featured-column-event-interior": ["Apresentação de quatro formatos de colunas decorativas VOLUART, com texto em português.", "Presentation of four VOLUART decorative column designs, with Portuguese text.", "Presentación de cuatro diseños de columnas decorativas VOLUART, con texto en portugués.", "Présentation de quatre modèles de colonnes décoratives VOLUART, avec du texte en portugais."],
+  "featured-winged-sculpture-detail": ["Apresentação VOLUART com uma escultura alada amarela e texto em inglês.", "VOLUART presentation featuring a yellow winged sculpture and English text.", "Presentación VOLUART con una escultura alada amarilla y texto en inglés.", "Présentation VOLUART avec une sculpture jaune ailée et du texte en anglais."],
   "sculptures-overview": ["Conjunto de esculturas amarelas sobre uma plataforma iluminada.", "A group of yellow sculptures on a lit platform.", "Conjunto de esculturas amarillas sobre una plataforma iluminada.", "Ensemble de sculptures jaunes sur une estrade éclairée."],
   "winged-sculpture": ["Escultura amarela com asas num interior contemporâneo.", "Yellow winged sculpture in a contemporary interior.", "Escultura amarilla con alas en un interior contemporáneo.", "Sculpture jaune ailée dans un intérieur contemporain."],
   "classical-figure": ["Figura masculina amarela de inspiração clássica.", "Classically inspired yellow male figure.", "Figura masculina amarilla de inspiración clásica.", "Figure masculine jaune d’inspiration classique."],

@@ -80,7 +80,7 @@ h3 { font-size: clamp(1.15rem, 1.9vw, 1.7rem); font-weight: 700; letter-spacing:
 .hero-thumbnails { display: grid; gap: 8px; }
 .hero-thumbnails button { min-width: 0; padding: 2px; border: 1px solid var(--line); background: var(--white); }
 .hero-thumbnails button:hover, .hero-thumbnails button:focus-visible { border-color: var(--accent); }
-.hero-thumbnails img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: #ddd8cb; }
+.hero-thumbnails img { width: 100%; aspect-ratio: 3 / 4; object-fit: contain; background: #ddd8cb; }
 .hero-figure figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 14px; border-bottom: 1px solid var(--line); padding-block: 10px; color: var(--muted); font-size: .72rem; font-weight: 700; }
 .hero-figure figcaption span:first-child { text-transform: uppercase; letter-spacing: .12em; }
 #hero-caption { text-align: right; }

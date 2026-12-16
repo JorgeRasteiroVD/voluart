@@ -142,13 +142,15 @@ function setupHeroGallery() {
   for (const button of heroThumbnails) {
     button.addEventListener("click", () => {
       const thumbnail = button.querySelector("img");
-      const previousSrc = heroImage.getAttribute("src");
       const previousPhoto = heroImage.dataset.photo;
 
-      heroImage.src = thumbnail.getAttribute("src");
+      for (const attribute of ["src", "width", "height"]) {
+        const previousValue = heroImage.getAttribute(attribute);
+        heroImage.setAttribute(attribute, thumbnail.getAttribute(attribute));
+        thumbnail.setAttribute(attribute, previousValue);
+      }
       heroImage.dataset.photo = button.dataset.heroPhoto;
       heroImage.alt = photoText(heroImage.dataset.photo);
-      thumbnail.src = previousSrc;
       button.dataset.heroPhoto = previousPhoto;
       updateHeroPhotoLabels();
     });
