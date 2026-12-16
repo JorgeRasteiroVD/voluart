@@ -28,15 +28,17 @@
     "name": "VOLUART",
     "url": "https://voluart.com/",
     "logo": "https://voluart.com/assets/logo-voluart.png",
+    "telephone": "+351961192638",
+    "sameAs": ["https://www.instagram.com/voluart.studio/"],
     "description": "Estúdio de escultura, arquitetura e design. Criação e produção de peças escultóricas, instalações e elementos arquitetónicos por medida."
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261216-photos">
-  <script src="translations.js?v=20261216-photos" defer></script>
-  <script src="site.js?v=20261216-photos" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261216-contact">
+  <script src="translations.js?v=20261216-contact" defer></script>
+  <script src="site.js?v=20261216-contact" defer></script>
 </head>
 <body>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -264,7 +266,7 @@
             <a id="contact-email" hidden></a>
             <a id="contact-phone" hidden></a>
             <a id="contact-whatsapp" data-t="whatsapp" hidden>WhatsApp</a>
-            <a id="contact-instagram" data-t="instagram" hidden>Instagram</a>
+            <a id="contact-instagram" data-t="instagram" target="_blank" rel="noopener noreferrer" hidden>Instagram</a>
             <p id="contact-location" hidden></p>
           </div>
         </div>
@@ -305,6 +307,22 @@
               <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
             </div>
           </form>
+          <div class="contact-map">
+            <div class="contact-map-header">
+              <h3 data-t="mapHeading">Onde estamos</h3>
+              <a class="text-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=41.84968125769311%2C-8.855744280847984" target="_blank" rel="noopener noreferrer" data-t="mapDirections" data-aria="mapDirectionsLabel" aria-label="Como chegar pelo Google Maps (abre num novo separador)">Como chegar</a>
+            </div>
+            <iframe
+              id="contact-map-frame"
+              src="https://www.google.com/maps/embed?pb=!4v1797431605708!6m8!1m7!1sXRCjqzV8uH5hfG5XYfu6nQ!2m2!1d41.84968125769311!2d-8.855744280847984!3f251.88711435351!4f14.07642639603796!5f0.4000000000000002"
+              title="Localização da VOLUART no Google Maps"
+              width="600"
+              height="450"
+              allowfullscreen
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+            ></iframe>
+          </div>
         </div>
       </div>
     </section>

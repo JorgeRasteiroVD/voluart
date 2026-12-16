@@ -1,9 +1,9 @@
 "use strict";
 
 const CONTACT_EMAIL = "contact.voluart@gmail.com";
-const CONTACT_PHONE = "";
+const CONTACT_PHONE = "+351 961 192 638";
 const CONTACT_WHATSAPP = "";
-const INSTAGRAM_URL = "";
+const INSTAGRAM_URL = "https://www.instagram.com/voluart.studio/";
 const BUSINESS_LOCATION = "";
 const FORM_ENDPOINT = "FORM_ENDPOINT_PLACEHOLDER";
 const PRIVACY_POLICY_URL = "";
@@ -121,6 +121,11 @@ function setLanguage(code) {
   });
   updateHeroPhotoLabels();
   updateQuoteLinks();
+  const mapFrame = document.getElementById("contact-map-frame");
+  mapFrame.title = text("mapTitle");
+  const mapURL = new URL(mapFrame.src);
+  mapURL.searchParams.set("hl", LANGUAGES[code].tag);
+  if (mapFrame.src !== mapURL.href) mapFrame.src = mapURL.href;
   languageButtons.forEach((button) => {
     const buttonLanguage = button.dataset.lang;
     button.setAttribute("aria-pressed", String(buttonLanguage === code));
