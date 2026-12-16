@@ -1,12 +1,12 @@
 "use strict";
 
-const CONTACT_EMAIL = "contact.voluart@gmail.com";
-const CONTACT_PHONE = "+351 961 192 638";
-const CONTACT_WHATSAPP = "";
-const INSTAGRAM_URL = "https://www.instagram.com/voluart.studio/";
-const BUSINESS_LOCATION = "Rua da Paracoba, 108\n4910-243 Moledo";
-const FORM_ENDPOINT = "FORM_ENDPOINT_PLACEHOLDER";
-const PRIVACY_POLICY_URL = "";
+const CONTACT_EMAIL = SITE_CONFIG.email;
+const CONTACT_PHONE = SITE_CONFIG.phone;
+const CONTACT_WHATSAPP = SITE_CONFIG.whatsapp;
+const INSTAGRAM_URL = SITE_CONFIG.instagram;
+const BUSINESS_LOCATION = SITE_CONFIG.location;
+const FORM_ENDPOINT = SITE_CONFIG.formEndpoint;
+const PRIVACY_POLICY_URL = SITE_CONFIG.privacyPolicy;
 
 const VIDEOS = [];
 
@@ -42,9 +42,8 @@ const header = document.querySelector(".site-header");
 const menuButton = document.querySelector(".menu-toggle");
 const headerMenu = document.getElementById("header-menu");
 const primaryLinks = Array.from(document.querySelectorAll(".primary-nav a"));
-const languageButtons = document.querySelectorAll("[data-lang]");
+const languageLinks = document.querySelectorAll("a[data-lang]");
 const languageCodes = Object.keys(LANGUAGES);
-const storageKey = "voluart.language";
 const mediaQuery = window.matchMedia("(max-width: 980px)");
 const form = document.getElementById("quote-form");
 const formStatus = document.getElementById("form-status");
@@ -72,44 +71,29 @@ let frameQueued = false;
 
 const text = (key) => COPY[key][languageIndex];
 const photoText = (id) => PHOTO_TEXT[id][languageIndex];
-const photoPath = (group, id) => `assets/images/${group}/${id}.webp`;
+const photoPath = (group, id) => `/assets/images/${group}/${id}.webp`;
+const assetPath = (value) => value.startsWith("assets/") ? `/${value}` : value;
 const supported = (code) => Object.hasOwn(LANGUAGES, code);
 
 function readLanguage() {
-  const urlLanguage = new URLSearchParams(location.search).get("lang");
-  if (supported(urlLanguage)) return urlLanguage;
+  return supported(root.dataset.language) ? root.dataset.language : "pt";
+}
 
-  try {
-    const saved = localStorage.getItem(storageKey);
-    if (supported(saved)) return saved;
-  } catch {
-    // Site navigation also works when browser storage is blocked.
-  }
-
-  const preferences = navigator.languages?.length ? navigator.languages : [navigator.language];
-  return preferences.map((tag) => tag?.toLowerCase().split("-")[0]).find(supported) || "en";
+function redirectLegacyLanguage() {
+  const url = new URL(location.href);
+  const code = url.searchParams.get("lang");
+  if (!supported(code)) return false;
+  url.pathname = LANGUAGES[code].path;
+  url.searchParams.delete("lang");
+  // GitHub Pages cannot issue query-dependent server redirects. Preserve old links.
+  location.replace(url.href);
+  return true;
 }
 
 function setLanguage(code) {
   language = code;
   languageIndex = languageCodes.indexOf(code);
   root.lang = LANGUAGES[code].tag;
-  document.title = text("metaTitle");
-
-  const meta = {
-    "name:description": text("metaDescription"),
-    "property:og:title": text("metaTitle"),
-    "property:og:description": text("metaDescription"),
-    "property:og:locale": LANGUAGES[code].locale,
-    "property:og:image:alt": photoText("winged-sculpture"),
-    "name:twitter:title": text("metaTitle"),
-    "name:twitter:description": text("metaDescription"),
-    "name:twitter:image:alt": photoText("winged-sculpture"),
-  };
-  for (const [attribute, value] of Object.entries(meta)) {
-    const separator = attribute.indexOf(":");
-    document.querySelector(`meta[${attribute.slice(0, separator)}="${attribute.slice(separator + 1)}"]`).content = value;
-  }
   document.querySelectorAll("[data-t]").forEach((element) => {
     element.textContent = text(element.dataset.t);
   });
@@ -121,10 +105,10 @@ function setLanguage(code) {
   });
   updateHeroPhotoLabels();
   updateQuoteLinks();
-  languageButtons.forEach((button) => {
-    const buttonLanguage = button.dataset.lang;
-    button.setAttribute("aria-pressed", String(buttonLanguage === code));
-    button.setAttribute("aria-label", LANGUAGES[buttonLanguage].name);
+  languageLinks.forEach((link) => {
+    if (link.dataset.lang === code) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+    link.setAttribute("aria-label", LANGUAGES[link.dataset.lang].name);
   });
   formStatus.textContent = statusKey ? text(statusKey) : "";
   requiredFields.forEach((field) => field.setCustomValidity(""));
@@ -166,28 +150,10 @@ function updateQuoteLinks() {
   document.querySelectorAll("[data-quote-link]").forEach((link) => { link.href = href; });
 }
 
-languageButtons.forEach((button) => button.addEventListener("click", () => {
-  const code = button.dataset.lang;
-  if (code === language) return;
-  const reference = button.closest("footer") || currentSection;
-  const previousTop = reference.getBoundingClientRect().top;
-  setLanguage(code);
-  const shift = reference.getBoundingClientRect().top - previousTop;
-  if (shift) window.scrollBy({ top: shift, behavior: "instant" });
-
-  try {
-    localStorage.setItem(storageKey, code);
-  } catch {
-    // The current language still works without persistence.
-  }
-  const url = new URL(location.href);
-  url.searchParams.set("lang", code);
-  try {
-    history.replaceState(history.state, "", url);
-  } catch {
-    // Some browsers limit URL changes for files opened directly from disk.
-  }
-  queueSectionUpdate();
+languageLinks.forEach((link) => link.addEventListener("click", () => {
+  const url = new URL(link.href);
+  url.hash = location.hash || (currentSection.id === "home" ? "" : `#${currentSection.id}`);
+  link.href = url.href;
 }));
 
 function toggleMenu(open, returnFocus = false) {
@@ -511,7 +477,7 @@ function setupVideos() {
       const label = document.createElement("span");
       button.type = "button";
       button.className = "video-embed";
-      poster.src = entry.poster;
+      poster.src = assetPath(entry.poster);
       poster.loading = "lazy";
       poster.decoding = "async";
       poster.alt = "";
@@ -533,12 +499,12 @@ function setupVideos() {
       video.controls = true;
       video.playsInline = true;
       video.preload = "none";
-      video.poster = entry.poster;
-      video.src = entry.src;
+      video.poster = assetPath(entry.poster);
+      video.src = assetPath(entry.src);
       for (const caption of entry.captions || []) {
         const track = document.createElement("track");
         track.kind = "captions";
-        track.src = caption.src;
+        track.src = assetPath(caption.src);
         track.srclang = caption.lang;
         track.label = caption.label;
         video.append(track);
@@ -554,12 +520,14 @@ function setupVideos() {
   }
 }
 
-root.classList.add("js");
-menuButton.hidden = false;
-document.getElementById("year").textContent = new Date().getFullYear();
-setupVideos();
-setLanguage(readLanguage());
-setupHeroGallery();
-setupContact();
-setupGallery();
-setupSectionNavigation();
+if (!redirectLegacyLanguage()) {
+  root.classList.add("js");
+  menuButton.hidden = false;
+  document.getElementById("year").textContent = new Date().getFullYear();
+  setupVideos();
+  setLanguage(readLanguage());
+  setupHeroGallery();
+  setupContact();
+  setupGallery();
+  setupSectionNavigation();
+}
