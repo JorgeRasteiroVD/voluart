@@ -89,7 +89,7 @@ const COPY = {
   mapHeading: ["Onde estamos", "Find us", "Dónde estamos", "Où nous trouver"],
   mapDirections: ["Como chegar", "Get directions", "Cómo llegar", "Itinéraire"],
   mapDirectionsLabel: ["Como chegar pelo Google Maps (abre num novo separador)", "Get directions on Google Maps (opens in a new tab)", "Cómo llegar con Google Maps (se abre en una pestaña nueva)", "Afficher l’itinéraire sur Google Maps (s’ouvre dans un nouvel onglet)"],
-  mapTitle: ["Localização da VOLUART no Google Maps", "VOLUART location on Google Maps", "Ubicación de VOLUART en Google Maps", "Localisation de VOLUART sur Google Maps"],
+  mapTitle: ["Mapa da localização da VOLUART", "Map showing VOLUART’s location", "Mapa de la ubicación de VOLUART", "Carte de localisation de VOLUART"],
   fieldName: ["Nome", "Name", "Nombre", "Nom"],
   fieldEmail: ["Email", "Email", "Correo electrónico", "E-mail"],
   fieldPhone: ["Telefone", "Phone", "Teléfono", "Téléphone"],

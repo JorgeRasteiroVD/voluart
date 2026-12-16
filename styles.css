@@ -151,8 +151,11 @@ h3 { font-size: clamp(1.15rem, 1.9vw, 1.7rem); font-weight: 700; letter-spacing:
 .contact { background: #eee9dd; }
 .contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); align-items: start; gap: clamp(30px, 9vw, 125px); }
 .contact-copy .body-copy { max-width: 46ch; margin-top: 20px; }
-.contact-links { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 22px; }
+.contact-links { display: grid; justify-items: start; gap: 12px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
 .contact-links a, .privacy-link { text-decoration: underline; text-underline-offset: 4px; font-weight: 700; }
+#contact-instagram { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; text-decoration: none; }
+#contact-instagram > span:first-child { color: var(--muted); font-size: .875rem; font-weight: 500; }
+.contact-social-handle { text-decoration: underline; text-underline-offset: 4px; }
 .contact-notice { border-top: 1px solid #b4aa96; padding-top: 16px; color: var(--muted); font-size: .92rem; }
 .contact-notice .button { margin-top: 16px; }
 .contact-content { min-width: 0; }
