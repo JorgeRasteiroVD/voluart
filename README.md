@@ -19,7 +19,7 @@ Abra `index.html` no navegador ou execute, na raiz do projeto:
 python3 -m http.server 8123 --bind 127.0.0.1
 ```
 
-Abra [a versão local](http://127.0.0.1:8123/). Para testar links partilháveis, acrescente `?lang=fr#projects` ao URL. A preferência vem primeiro do URL, depois da escolha guardada, depois do idioma do navegador. Se nenhum corresponder, o site usa inglês. O mapa incorporado é fornecido pelo Google Maps e é carregado de forma diferida.
+Abra [a versão local](http://127.0.0.1:8123/). Para testar links partilháveis, acrescente `?lang=fr#projects` ao URL. A preferência vem primeiro do URL, depois da escolha guardada, depois do idioma do navegador. Se nenhum corresponder, o site usa inglês.
 
 ## Ativar o contacto
 
@@ -30,7 +30,7 @@ Abra [a versão local](http://127.0.0.1:8123/). Para testar links partilháveis,
 
 [Guia de formulários do Formspree](https://formspree.io/html/)
 
-O telefone e o Instagram são definidos em `CONTACT_PHONE` e `INSTAGRAM_URL`. O iframe Google Maps e o link de indicações estão na secção de contacto do HTML. Ao alterar a localização, atualize ambos os URLs com o novo local.
+O telefone e o Instagram são definidos em `CONTACT_PHONE` e `INSTAGRAM_URL`. A morada é definida em `BUSINESS_LOCATION`. O link «Como chegar» abre o Google Maps com esse endereço.
 
 ## Adicionar vídeos
 

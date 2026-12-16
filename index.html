@@ -36,9 +36,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261216-map-view">
-  <script src="translations.js?v=20261216-map-view" defer></script>
-  <script src="site.js?v=20261216-contact" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261216-address">
+  <script src="translations.js?v=20261216-address" defer></script>
+  <script src="site.js?v=20261216-address" defer></script>
 </head>
 <body>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -291,7 +291,6 @@
               <span data-t="instagram">Instagram</span>
               <span class="contact-social-handle">@voluart.studio</span>
             </a>
-            <p id="contact-location" hidden></p>
           </div>
         </div>
         <div class="contact-content">
@@ -331,21 +330,11 @@
               <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
             </div>
           </form>
-          <div class="contact-map">
-            <div class="contact-map-header">
-              <h3 data-t="mapHeading">Onde estamos</h3>
-              <a class="text-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=41.84968125769311%2C-8.855744280847984" target="_blank" rel="noopener noreferrer" data-t="mapDirections" data-aria="mapDirectionsLabel" aria-label="Como chegar pelo Google Maps (abre num novo separador)">Como chegar</a>
-            </div>
-            <iframe
-              id="contact-map-frame"
-              src="https://www.google.com/maps?q=41.84968125769311%2C-8.855744280847984&amp;z=16&amp;t=m&amp;output=embed"
-              title="Mapa da localização da VOLUART"
-              width="600"
-              height="450"
-              allowfullscreen
-              loading="lazy"
-              referrerpolicy="strict-origin-when-cross-origin"
-            ></iframe>
+          <div class="contact-address" aria-labelledby="contact-address-title">
+            <h3 id="contact-address-title" data-t="mapHeading">Morada</h3>
+            <address id="contact-location">Rua da Paracoba, 108
+4910-243 Moledo</address>
+            <a class="text-link" id="contact-directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua%20da%20Paracoba%2C%20108%204910-243%20Moledo" target="_blank" rel="noopener noreferrer" data-t="mapDirections" data-aria="mapDirectionsLabel" aria-label="Como chegar pelo Google Maps (abre num novo separador)">Como chegar</a>
           </div>
         </div>
       </div>

@@ -4,7 +4,7 @@ const CONTACT_EMAIL = "contact.voluart@gmail.com";
 const CONTACT_PHONE = "+351 961 192 638";
 const CONTACT_WHATSAPP = "";
 const INSTAGRAM_URL = "https://www.instagram.com/voluart.studio/";
-const BUSINESS_LOCATION = "";
+const BUSINESS_LOCATION = "Rua da Paracoba, 108\n4910-243 Moledo";
 const FORM_ENDPOINT = "FORM_ENDPOINT_PLACEHOLDER";
 const PRIVACY_POLICY_URL = "";
 
@@ -121,11 +121,6 @@ function setLanguage(code) {
   });
   updateHeroPhotoLabels();
   updateQuoteLinks();
-  const mapFrame = document.getElementById("contact-map-frame");
-  mapFrame.title = text("mapTitle");
-  const mapURL = new URL(mapFrame.src);
-  mapURL.searchParams.set("hl", LANGUAGES[code].tag);
-  if (mapFrame.src !== mapURL.href) mapFrame.src = mapURL.href;
   languageButtons.forEach((button) => {
     const buttonLanguage = button.dataset.lang;
     button.setAttribute("aria-pressed", String(buttonLanguage === code));
@@ -422,12 +417,11 @@ function setupContact() {
   if (phone) showContactLink("contact-phone", `tel:${phone.replace(/[^+\d]/g, "")}`, phone);
   if (whatsapp) showContactLink("contact-whatsapp", `https://wa.me/${whatsapp}`);
   showContactLink("contact-instagram", httpsURL(INSTAGRAM_URL));
-  if (BUSINESS_LOCATION.trim()) {
-    const locationLabel = document.getElementById("contact-location");
-    locationLabel.textContent = BUSINESS_LOCATION;
-    locationLabel.hidden = false;
-    document.getElementById("contact-links").hidden = false;
-  }
+  const location = BUSINESS_LOCATION.trim();
+  const locationLabel = document.getElementById("contact-location");
+  locationLabel.textContent = location;
+  locationLabel.closest(".contact-address").hidden = !location;
+  document.getElementById("contact-directions").href = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(location.replace(/\s+/g, " "))}`;
 
   const endpoint = httpsURL(FORM_ENDPOINT);
   document.getElementById("contact-unavailable").hidden = Boolean(endpoint || email);
