@@ -107,6 +107,20 @@ h3 { font-size: clamp(1.15rem, 1.9vw, 1.7rem); font-weight: 700; letter-spacing:
 .service h3 .icon { width: 16px; height: 16px; color: var(--accent); }
 .service .body-copy, .project .body-copy { margin-top: 10px; font-size: .94rem; }
 
+.wood-resin { background: var(--white); }
+.wood-resin-intro { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; gap: clamp(28px, 6vw, 88px); margin-bottom: clamp(32px, 4vw, 60px); }
+.wood-resin-heading h2 { max-width: 14ch; margin-block: 16px 24px; }
+.wood-resin-heading .body-copy { max-width: 52ch; }
+.wood-resin .eyebrow { font-size: .875rem; }
+.wood-resin-copy { display: grid; justify-items: start; gap: 20px; }
+.wood-resin-closing { font-weight: 700; }
+.wood-resin .button { max-width: 100%; font-size: .875rem; }
+.wood-resin-image img { width: 100%; height: auto; object-fit: contain; }
+@media (max-width: 768px) {
+  .wood-resin-intro { grid-template-columns: minmax(0, 1fr); }
+  .wood-resin-heading h2 { max-width: 18ch; }
+}
+
 .projects { background: #eceae3; }
 .projects-grid { display: grid; grid-template-columns: 1.16fr 1fr 1fr; gap: clamp(18px, 3vw, 46px); }
 .project { display: flex; flex-direction: column; align-items: flex-start; }
