@@ -3,6 +3,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { runInNewContext } from "node:vm";
+import { services, labels } from "../service-content.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const read = (path) => readFile(join(root, path), "utf8");
@@ -167,8 +168,63 @@ function render(code, index) {
 const outputs = new Map(codes.map((code, index) => [
   `${languages[code].path.slice(1)}index.html`, render(code, index),
 ]));
+const serviceTemplate = await read("_templates/service.html");
+for (const [index, code] of codes.entries()) {
+  const homePath = languages[code].path;
+  let home = outputs.get(`${homePath.slice(1)}index.html`);
+  for (const service of services) {
+    const url = absolute(service.paths[index]);
+    const other = services.find((entry) => entry.id !== service.id);
+    const mail = `mailto:${site.email}?subject=${encodeURIComponent(copy.quoteSubject[index])}`;
+    const pictures = service.photos.map((path, photoIndex) => {
+      const panorama = path === "madeira-resina";
+      return `<figure><img src="/assets/images/${path}.webp" width="${panorama ? 1672 : 1536}" height="${panorama ? 941 : 2048}" alt="${escape(photos[service.photoKeys[photoIndex]][index])}" loading="lazy" decoding="async"></figure>`;
+    }).join("\n");
+    const graph = {
+      "@context": "https://schema.org", "@graph": [
+        { "@type": "Service", "@id": `${url}#service`, name: service.name[index], description: service.description[index], url,
+          provider: { "@type": "Organization", "@id": absolute("/#organization"), name: "VOLUART", url: absolute("/"), email: site.email, telephone: phone } },
+        { "@type": "BreadcrumbList", itemListElement: [
+          { "@type": "ListItem", position: 1, name: labels.home[index], item: absolute(homePath) },
+          { "@type": "ListItem", position: 2, name: service.name[index], item: url },
+        ] },
+      ],
+    };
+    let metadata = head(code, index)
+      .replaceAll(escape(copy.metaTitle[index]), escape(service.title[index]))
+      .replaceAll(escape(copy.metaDescription[index]), escape(service.description[index]))
+      .replace(`rel="canonical" href="${absolute(homePath)}"`, `rel="canonical" href="${url}"`)
+      .replace(`property="og:url" content="${absolute(homePath)}"`, `property="og:url" content="${url}"`)
+      .replace(/^[ \t]*<link rel="alternate"[^>]+>\n/gm, "")
+      .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">${JSON.stringify(graph).replace(/</g, "\\u003c")}</script>`);
+    metadata += codes.map((key, position) => `\n<link rel="alternate" hreflang="${languages[key].tag}" href="${absolute(service.paths[position])}">`).join("");
+    metadata += `\n<link rel="alternate" hreflang="x-default" href="${absolute(service.paths[0])}">`;
+    const values = {
+      LANG: languages[code].tag, HEAD: metadata, VERSION: version,
+      HOME: homePath, HOME_LABEL: escape(labels.home[index]), NAME: escape(service.name[index]),
+      H1: escape(service.h1[index]), INTRO: escape(service.intro[index]), HEADING: escape(service.heading[index]),
+      PARAGRAPHS: service.paragraphs.map((row) => `<p class="body-copy">${escape(row[index])}</p>`).join(""),
+      PROCESS: escape(labels.process[index]), STEPS: service.steps.map((row) => `<p class="body-copy">${escape(row[index])}</p>`).join(""),
+      GALLERY: escape(labels.gallery[index]), PICTURES: pictures,
+      CAPTION: escape(labels[service.conceptual ? "concept" : "portfolio"][index]),
+      MAIL: escape(mail), QUOTE: escape(labels.quote[index]), EMAIL: escape(site.email), PHONE: escape(site.phone), TEL: phone,
+      RELATED: escape(labels.related[index]), RELATED_URL: other.paths[index], RELATED_NAME: escape(other.name[index]),
+      LANGUAGES: codes.map((key, position) => `<a href="${service.paths[position]}" lang="${languages[key].tag}" hreflang="${languages[key].tag}" aria-label="${escape(languages[key].name)}"${position === index ? ' aria-current="page"' : ""}>${key.toUpperCase()}</a>`).join(""),
+    };
+    const html = serviceTemplate.replace(/{{([A-Z0-9_]+)}}/g, (_, key) => {
+      if (!(key in values)) throw new Error(`Unknown service placeholder ${key}`);
+      return values[key];
+    });
+    outputs.set(`${service.paths[index].slice(1)}index.html`, html);
+    const contextual = `<a class="text-link service-discover" href="${service.paths[index]}">${escape(labels.more[index])} · ${escape(service.name[index])}</a>`;
+    if (service.id === "sculptures") home = home.replace(/(<p class="body-copy" data-t="serviceSculptureBody">[\s\S]*?<\/p>)/, `$1\n${contextual}`);
+    else home = home.replace(/(<p class="wood-resin-closing"[^>]*>[\s\S]*?<\/p>)/, `$1\n${contextual}`);
+  }
+  outputs.set(`${homePath.slice(1)}index.html`, home);
+}
 outputs.set("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${absolute("/sitemap.xml")}\n`);
-outputs.set("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${codes.map((code) => `  <url><loc>${absolute(languages[code].path)}</loc></url>`).join("\n")}\n</urlset>\n`);
+const pagePaths = [...codes.map((code) => languages[code].path), ...services.flatMap((service) => service.paths)];
+outputs.set("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pagePaths.map((path) => `  <url><loc>${absolute(path)}</loc></url>`).join("\n")}\n</urlset>\n`);
 
 const check = process.argv.includes("--check");
 let stale = false;

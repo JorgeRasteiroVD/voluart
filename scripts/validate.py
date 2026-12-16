@@ -177,6 +177,36 @@ sitemap = ET.parse(ROOT / "sitemap.xml").getroot()
 namespace = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 assert sitemap.tag == namespace + "urlset"
 urls = sitemap.findall(namespace + "url")
-assert len(urls) == 4
-assert {node.find(namespace + "loc").text for node in urls} == set(EXPECTED_ALTERNATES.values())
-print("PASS robots.txt and sitemap.xml: four crawlable canonical URLs")
+services = json.loads(subprocess.check_output(["node", "--input-type=module", "-e", 'import {services} from "./service-content.mjs"; console.log(JSON.stringify(services));'], cwd=ROOT, text=True))
+expected_urls = set(EXPECTED_ALTERNATES.values())
+for service in services:
+    alternates = {info["tag"]: ORIGIN + service["paths"][index] for index, info in enumerate(LANGUAGES.values())}
+    alternates["x-default"] = ORIGIN + service["paths"][0]
+    for index, (code, info) in enumerate(LANGUAGES.items()):
+        path = service["paths"][index]
+        expected_urls.add(ORIGIN + path)
+        source = local_file(path).read_text()
+        doc = Document(source)
+        assert "{{" not in source
+        assert doc.one("html")["attrs"]["lang"] == info["tag"]
+        assert doc.one("title")["text"] == service["title"][index]
+        assert doc.one("h1")["text"] == service["h1"][index]
+        assert doc.one("meta", name="description")["attrs"]["content"] == service["description"][index]
+        assert doc.one("link", rel="canonical")["attrs"]["href"] == ORIGIN + path
+        assert {node["attrs"]["hreflang"]: node["attrs"]["href"] for node in doc.find("link", rel="alternate")} == alternates
+        ids = {node["attrs"]["id"] for node in doc.nodes if "id" in node["attrs"]}
+        for node in doc.nodes:
+            for key in ["href", "src"]:
+                value = node["attrs"].get(key)
+                if value and not urlsplit(value).scheme:
+                    assert value[1:] in ids if value.startswith("#") else local_file(value).is_file(), value
+        schema = json.loads(doc.one("script", type="application/ld+json")["text"])
+        graph = {node["@type"]: node for node in schema["@graph"]}
+        assert set(graph) == {"Service", "BreadcrumbList"}
+        assert graph["Service"]["url"] == ORIGIN + path
+        assert graph["BreadcrumbList"]["itemListElement"][-1]["item"] == ORIGIN + path
+        assert robots.can_fetch("Googlebot", ORIGIN + path)
+        print(f"PASS {path}: service content, metadata, equivalents, resources and schema")
+assert len(urls) == 12
+assert {node.find(namespace + "loc").text for node in urls} == expected_urls
+print("PASS robots.txt and sitemap.xml: twelve crawlable canonical URLs")

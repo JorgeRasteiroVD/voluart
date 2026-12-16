@@ -16,6 +16,8 @@ Site institucional estático e multilingue, preparado para o repositório `Jorge
 
 ## Gerar e validar
 
+As páginas comerciais são definidas em `service-content.mjs`, com colunas PT/EN/ES/FR, e usam `_templates/service.html`. Para acrescentar um serviço, adicione uma entrada com quatro URLs, textos e imagens. O gerador inclui automaticamente os URLs no sitemap e cria canonical, hreflang, BreadcrumbList e Service. Confirme a proveniência das imagens antes de as identificar como trabalhos executados; a composição de madeira e resina é apresentada como conceptual.
+
 Depois de alterar o template, traduções, configuração, CSS ou JavaScript, execute com Node.js instalado, sem instalar pacotes:
 
 ```sh

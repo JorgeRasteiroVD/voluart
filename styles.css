@@ -14,6 +14,36 @@
   --sans: "Manrope", "Avenir Next", system-ui, sans-serif;
 }
 
+.service-breadcrumb { padding-top: 25px; color: var(--muted); font-size: .78rem; }
+.service-breadcrumb ol { display: flex; flex-wrap: wrap; gap: 12px; list-style: none; padding: 0; }
+.service-breadcrumb li + li::before { content: "/"; margin-right: 12px; color: var(--gold); }
+.service-breadcrumb a:hover, .service-footer a:hover { text-decoration: underline; }
+.service-intro { padding-block: clamp(40px, 7vw, 100px); }
+.service-intro h1 { max-width: 20ch; margin-block: 25px 35px; font-size: clamp(2.7rem, 6vw, 6.5rem); font-weight: 600; letter-spacing: -.06em; }
+.service-lead { display: flex; align-items: flex-start; justify-content: space-between; gap: 30px; }
+.service-lead p { max-width: 62ch; font-size: 1.1rem; }
+.service-lead .button { flex-shrink: 0; }
+.service-visual h2 { font-size: 1rem; margin-bottom: 20px; letter-spacing: 0; }
+.service-photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.service-photo-grid figure:only-child { grid-column: 1 / -1; }
+.service-photo-grid img { width: 100%; height: auto; }
+.service-image-note { max-width: 90ch; margin-top: 16px; color: var(--muted); font-size: .8rem; }
+.service-editorial { margin-top: var(--space); background: var(--white); }
+.service-editorial-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 7vw, 110px); }
+.service-editorial-grid h2 { font-size: clamp(2.2rem, 4vw, 4.2rem); }
+.service-editorial-grid p + p { margin-top: 22px; }
+.service-editorial-grid .button { margin-top: 30px; }
+.service-related { padding-block: 50px; border-block: 1px solid var(--line); background: linear-gradient(110deg, #eee9dc, var(--paper)); }
+.service-related a { display: inline-block; margin-top: 18px; font-size: clamp(1.7rem, 3vw, 3rem); letter-spacing: -.04em; }
+.service-footer { display: flex; flex-wrap: wrap; gap: 15px 32px; font-size: .85rem; }
+.service-discover { margin-top: 16px; }
+@media (max-width: 760px) {
+  .service-lead { flex-direction: column; }
+  .service-editorial-grid { grid-template-columns: 1fr; }
+  .service-photo-grid { gap: 8px; }
+  .service-page .languages a { min-width: 34px; }
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-height) + 16px); }
 main > section, .project { scroll-margin-top: 8px; }
