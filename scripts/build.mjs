@@ -201,6 +201,7 @@ for (const [index, code] of codes.entries()) {
     metadata += `\n<link rel="alternate" hreflang="x-default" href="${absolute(service.paths[0])}">`;
     const values = {
       LANG: languages[code].tag, HEAD: metadata, VERSION: version,
+      SKIP: escape(copy.skip[index]), LANGUAGE_LABEL: escape(copy.languageLabel[index]), BREADCRUMB_LABEL: escape(labels.breadcrumb[index]),
       HOME: homePath, HOME_LABEL: escape(labels.home[index]), NAME: escape(service.name[index]),
       H1: escape(service.h1[index]), INTRO: escape(service.intro[index]), HEADING: escape(service.heading[index]),
       PARAGRAPHS: service.paragraphs.map((row) => `<p class="body-copy">${escape(row[index])}</p>`).join(""),

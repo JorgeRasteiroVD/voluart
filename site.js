@@ -139,7 +139,15 @@ function setupHeroGallery() {
       updateHeroPhotoLabels();
     });
   }
-  document.querySelector(".hero-thumbnails").hidden = false;
+  // Keep the native lazy images discoverable, but avoid competing with the hero.
+  const revealThumbnails = () => requestAnimationFrame(() => requestAnimationFrame(() => {
+    document.querySelector(".hero-thumbnails").hidden = false;
+  }));
+  if (heroImage.complete) revealThumbnails();
+  else {
+    heroImage.addEventListener("load", revealThumbnails, { once: true });
+    heroImage.addEventListener("error", revealThumbnails, { once: true });
+  }
 }
 
 function updateQuoteLinks() {

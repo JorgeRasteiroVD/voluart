@@ -13,12 +13,13 @@
   <link rel="stylesheet" href="/styles.css?v={{VERSION}}">
 </head>
 <body class="service-page">
+  <a class="skip-link" href="#main">{{SKIP}}</a>
   <header class="site-header"><div class="shell header-inner">
     <a class="brand" href="{{HOME}}" aria-label="VOLUART"><img src="/assets/logo-voluart.png" width="339" height="216" alt="VOLUART"></a>
-    <div class="languages" role="group">{{LANGUAGES}}</div>
+    <div class="languages" role="group" aria-label="{{LANGUAGE_LABEL}}">{{LANGUAGES}}</div>
   </div></header>
-  <main id="main">
-    <div class="shell service-breadcrumb"><nav aria-label="Breadcrumb"><ol><li><a href="{{HOME}}">{{HOME_LABEL}}</a></li><li aria-current="page">{{NAME}}</li></ol></nav></div>
+  <main id="main" tabindex="-1">
+    <div class="shell service-breadcrumb"><nav aria-label="{{BREADCRUMB_LABEL}}"><ol><li><a href="{{HOME}}">{{HOME_LABEL}}</a></li><li aria-current="page">{{NAME}}</li></ol></nav></div>
     <section class="shell service-intro" aria-labelledby="service-title">
       <p class="eyebrow">VOLUART · {{NAME}}</p>
       <h1 id="service-title">{{H1}}</h1>

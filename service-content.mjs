@@ -1,5 +1,6 @@
 // Columns follow the existing PT, EN, ES, FR translation order.
 export const labels = {
+  breadcrumb: ["Percurso de navegação", "Breadcrumb navigation", "Ruta de navegación", "Fil d’Ariane"],
   home: ["Início", "Home", "Inicio", "Accueil"],
   more: ["Descobrir mais", "Discover more", "Descubrir más", "En savoir plus"],
   related: ["Explore também", "Explore also", "Explora también", "À découvrir aussi"],

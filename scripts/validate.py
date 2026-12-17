@@ -178,6 +178,7 @@ namespace = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 assert sitemap.tag == namespace + "urlset"
 urls = sitemap.findall(namespace + "url")
 services = json.loads(subprocess.check_output(["node", "--input-type=module", "-e", 'import {services} from "./service-content.mjs"; console.log(JSON.stringify(services));'], cwd=ROOT, text=True))
+service_labels = json.loads(subprocess.check_output(["node", "--input-type=module", "-e", 'import {labels} from "./service-content.mjs"; console.log(JSON.stringify(labels));'], cwd=ROOT, text=True))
 expected_urls = set(EXPECTED_ALTERNATES.values())
 for service in services:
     alternates = {info["tag"]: ORIGIN + service["paths"][index] for index, info in enumerate(LANGUAGES.values())}
@@ -191,6 +192,11 @@ for service in services:
         assert doc.one("html")["attrs"]["lang"] == info["tag"]
         assert doc.one("title")["text"] == service["title"][index]
         assert doc.one("h1")["text"] == service["h1"][index]
+        skip = doc.one("a", **{"class": "skip-link"})
+        assert skip["attrs"]["href"] == "#main" and skip["text"] == DATA["COPY"]["skip"][index]
+        assert doc.one("main", id="main")["attrs"]["tabindex"] == "-1"
+        assert doc.one(role="group")["attrs"]["aria-label"] == DATA["COPY"]["languageLabel"][index]
+        assert doc.one("nav")["attrs"]["aria-label"] == service_labels["breadcrumb"][index]
         assert doc.one("meta", name="description")["attrs"]["content"] == service["description"][index]
         assert doc.one("link", rel="canonical")["attrs"]["href"] == ORIGIN + path
         assert {node["attrs"]["hreflang"]: node["attrs"]["href"] for node in doc.find("link", rel="alternate")} == alternates
