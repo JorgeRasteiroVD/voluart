@@ -205,8 +205,15 @@ for service in services:
         assert set(graph) == {"Service", "BreadcrumbList"}
         assert graph["Service"]["url"] == ORIGIN + path
         assert graph["BreadcrumbList"]["itemListElement"][-1]["item"] == ORIGIN + path
+        for position, language in enumerate(LANGUAGES.values()):
+            assert doc.one("a", hreflang=language["tag"])["attrs"]["href"] == service["paths"][position]
+        home = Document(local_file(info["path"]).read_text())
+        assert home.one("a", href=path)["attrs"]["class"] == "text-link service-discover"
+        for other in services:
+            if other["id"] != service["id"]:
+                assert doc.one("a", href=other["paths"][index])
         assert robots.can_fetch("Googlebot", ORIGIN + path)
         print(f"PASS {path}: service content, metadata, equivalents, resources and schema")
-assert len(urls) == 12
+assert len(urls) == len(LANGUAGES) * (1 + len(services))
 assert {node.find(namespace + "loc").text for node in urls} == expected_urls
-print("PASS robots.txt and sitemap.xml: twelve crawlable canonical URLs")
+print(f"PASS robots.txt and sitemap.xml: {len(urls)} crawlable canonical URLs")

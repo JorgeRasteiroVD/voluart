@@ -174,7 +174,7 @@ for (const [index, code] of codes.entries()) {
   let home = outputs.get(`${homePath.slice(1)}index.html`);
   for (const service of services) {
     const url = absolute(service.paths[index]);
-    const other = services.find((entry) => entry.id !== service.id);
+    const related = services.filter((entry) => entry.id !== service.id);
     const mail = `mailto:${site.email}?subject=${encodeURIComponent(copy.quoteSubject[index])}`;
     const pictures = service.photos.map((path, photoIndex) => {
       const panorama = path === "madeira-resina";
@@ -208,7 +208,7 @@ for (const [index, code] of codes.entries()) {
       GALLERY: escape(labels.gallery[index]), PICTURES: pictures,
       CAPTION: escape(labels[service.conceptual ? "concept" : "portfolio"][index]),
       MAIL: escape(mail), QUOTE: escape(labels.quote[index]), EMAIL: escape(site.email), PHONE: escape(site.phone), TEL: phone,
-      RELATED: escape(labels.related[index]), RELATED_URL: other.paths[index], RELATED_NAME: escape(other.name[index]),
+      RELATED: escape(labels.related[index]), RELATED_LINKS: related.map((entry) => `<a href="${entry.paths[index]}">${escape(entry.name[index])} ↗</a>`).join("\n"),
       LANGUAGES: codes.map((key, position) => `<a href="${service.paths[position]}" lang="${languages[key].tag}" hreflang="${languages[key].tag}" aria-label="${escape(languages[key].name)}"${position === index ? ' aria-current="page"' : ""}>${key.toUpperCase()}</a>`).join(""),
     };
     const html = serviceTemplate.replace(/{{([A-Z0-9_]+)}}/g, (_, key) => {
@@ -217,8 +217,9 @@ for (const [index, code] of codes.entries()) {
     });
     outputs.set(`${service.paths[index].slice(1)}index.html`, html);
     const contextual = `<a class="text-link service-discover" href="${service.paths[index]}">${escape(labels.more[index])} · ${escape(service.name[index])}</a>`;
-    if (service.id === "sculptures") home = home.replace(/(<p class="body-copy" data-t="serviceSculptureBody">[\s\S]*?<\/p>)/, `$1\n${contextual}`);
-    else home = home.replace(/(<p class="wood-resin-closing"[^>]*>[\s\S]*?<\/p>)/, `$1\n${contextual}`);
+    const anchors = { sculptures: "serviceSculptureBody", architecture: "serviceArchitectureBody", installations: "serviceInstallationsBody", wood: "woodResinClosing" };
+    if (!anchors[service.id]) throw new Error(`Define a homepage anchor for ${service.id}`);
+    home = home.replace(new RegExp(`(<p[^>]*data-t="${anchors[service.id]}"[^>]*>[\\s\\S]*?<\\/p>)`), `$1\n${contextual}`);
   }
   outputs.set(`${homePath.slice(1)}index.html`, home);
 }

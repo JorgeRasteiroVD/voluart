@@ -1,0 +1,3 @@
+# Keep editorial maintenance notes in Git, outside the published Pages site.
+exclude:
+  - SEO-CONTENT-NOTES.md
